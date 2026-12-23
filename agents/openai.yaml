@@ -1,0 +1,4 @@
+interface:
+  display_name: "/goetiasec"
+  short_description: "Check 27 security controls before a web or app release"
+  default_prompt: "Use $goetiasec to review this release against all 27 security controls, verify each applicable change, and report the remaining risks."

@@ -1,0 +1,50 @@
+---
+name: goetiasec
+description: Run Goetia's 27-point defensive release review on an owned website, app, API or installer. Use for /goetiasec, $goetiasec, or an explicit request for the 27 pre-launch security checks, hardening and evidence.
+---
+
+# GoetiaSec
+
+Interpret `/goetiasec` in a message as a request for this review. Use the user's language. Determine the actual release targets, including any account service, update feed, packaged client, webview, or local data store. Map which targets are shipped together and which can be deployed separately.
+
+Default to review and evidence. For a request to apply fixes, make the smallest compatible changes and run regression tests. A review does not authorize publishing, sending mail, changing plans, accessing live customer records, or revoking credentials. Follow the current scope, including any release hold. Preserve existing user data, accessibility, localization, verified downloads and rollback options.
+
+Work from the authorized source, lockfiles, built artifacts, configuration and synthetic fixtures. Use local or isolated tests for boundary cases. Avoid probing real targets, testing live credentials or sending attack traffic. Never include actual keys, cookies, reset links, emails, raw logs or database rows in a report. Verify platform limits and current guidance in the official documentation before changing sensitive controls.
+
+## Checklist
+
+Keep the numbers stable so reports can be compared across releases.
+
+1. **Sign-in**. Check the password policy, generic errors, throttling after repeated failures, safe recovery and session rotation. Protect privileged accounts with stronger authentication where supported.
+2. **Service keys**. Keep app-wide keys on the server. Scan public bundles, source maps, packaged resources and logs. Use OS-protected storage for permitted personal credentials.
+3. **Database permissions**. Scope each operation to the authenticated owner. Use least-privileged bindings and row policies or equivalent server checks. Test isolation with two synthetic users.
+4. **Transport**. Require HTTPS for remote services and downloads. Check redirect targets and certificate validation. Document any required local-only connections separately.
+5. **Password storage**. Prefer Argon2id through a maintained implementation using [OWASP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Verify unique salts, resource limits and migration on successful login. Keep any pepper in a separate secret store. Report deviations explicitly.
+6. **Input validation**. Validate sizes, types, allowed fields, ranges and business rules at the receiving boundary. Handle invalid input consistently.
+7. **Rendering**. Use safe text APIs or context-specific escaping for untrusted data. Check dynamic links, local HTML and native webview bridges.
+8. **Security events**. Record relevant outcomes and recurring denials with minimal identifiers. Verify redaction, retention, access controls and escalation. Keep sensitive request data out of logs.
+9. **Admin access**. Enforce authorization on the server for every privileged operation. Check default-deny behavior and avoid shipping development controls.
+10. **Database queries**. Bind values in statements. Allowlist unavoidable dynamic identifiers and sorting options.
+11. **Environment configuration**. Separate production secrets from public variables and fixtures. Fail closed if required bindings are absent.
+12. **Rate limits**. Bound expensive and sensitive actions by suitable subject and time window. Verify cooldown, recovery and normal use. Avoid permanent lockouts and keep unrelated public downloads usable.
+13. **CORS**. Permit only required origins, headers and methods. Prefer same-origin requests. Never combine wildcard origins with credentials.
+14. **Headers**. Check CSP, frame restrictions, MIME sniffing, referrer policy, permissions, HSTS and cache policy on pages, APIs and failures. Scope HSTS to verified HTTPS hosts.
+15. **Sessions**. Use unpredictable identifiers, secure host-only HttpOnly cookies, appropriate SameSite and bounded lifetime. Verify logout, reset, renewal and expiry.
+16. **CSRF**. Protect browser state changes with framework protections or a validated token, strict origin checks and suitable request headers. Keep GET free of mutations.
+17. **Recovery**. Use short-lived, single-use, purpose-bound reset links, generic replies, protected token storage and session invalidation. Check expired and reused links locally.
+18. **Files**. Bound type, size, count and parsing work. Keep private imports local where intended. Serve only intended files and treat uploads as untrusted.
+19. **Prices**. If payments exist, derive amounts, currency and entitlement on the server. Check provider verification, duplicate events and fulfillment.
+20. **Debug settings**. Disable public debuggers, test switches, verbose errors, sensitive diagnostics and unauthorized webview capabilities.
+21. **Dependency advisories**. Check lockfiles and runtime components against current advisories. Apply compatible fixes for affected packages when authorized and retest.
+22. **Unused packages**. Trace direct and dynamic usage, build plugins, tests and tools before removing unnecessary dependencies. Rebuild from the resulting lockfile.
+23. **Public artifacts**. Verify an explicit manifest. Exclude local data, backups, environment files, repository metadata and unapproved sources. For installers check signing, hashes, identity, upgrade eligibility and contents.
+24. **Git history**. Run a redacted secret check of the in-scope repositories and available refs. Record coverage, including missing history, without printing matches. Include the current tree separately.
+25. **Leaked credentials**. Treat exposed credentials as compromised. Identify the issuer, coordinate authorized replacement, check dependent services, and verify retirement of the old credential. Removing text alone does not revoke it. Never try a leaked key.
+26. **Combined review**. Trace the identity, data, update and deployment paths end to end. Recheck access boundaries, nested services, cost constraints and safe rollback. Call out assumptions.
+27. **Regression and report**. Repeat the relevant checks after changes. Verify normal use, expected denials and recovery using isolated test data. Document what ran on the actual release and what remains local.
+
+## Handoff
+
+Give a concise release recommendation and a numbered table covering all 27 items. For each, include the affected surface, status, evidence and any required action. Use **Verified**, **Partial**, **Blocked**, or **N/A** with a reason. Mark fixes as verified only after testing. Distinguish source checks, local builds, installed versions and deployed versions. Include a count that totals 27. Never represent a passing checklist as a guarantee of security.
+
+When file output is in scope, save the table as a private report and link it. For read-only requests, return the findings in chat. Treat unverified claims as pending evidence. Give clear next steps for gaps that need an owner. Refer to the [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) and the actual platform's documentation when evidence needs an external standard.
