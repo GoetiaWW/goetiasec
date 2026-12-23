@@ -1,4 +1,4 @@
-![GoetiaSec — 27 security checks for every release](banner.svg)
+![GoetiaSecurity — 27 security checks for every release](banner.png)
 
 # GoetiaSec
 
