@@ -1,6 +1,6 @@
 ---
 name: goetiasec
-description: Run Goetia's 27-point defensive release review on an owned website, app, API or installer. Use for /goetiasec, $goetiasec, or an explicit request for the 27 pre-launch security checks, hardening and evidence.
+description: Run Goetia's 40-point defensive release review on an owned website, app, API or installer. Use for /goetiasec, $goetiasec, or an explicit request for the 40 pre-launch security checks, hardening and evidence.
 ---
 
 # GoetiaSec
@@ -22,7 +22,7 @@ Run these stages for /goetiasec. This is a local adaptation of [Cloudflare's rev
 - **Verification.** Apply the evidence review below to each finding. When an authorized independent reviewer is available, request a separate assessment from the evidence before comparing conclusions. Otherwise label self-review. Record confirmed, unclear, refuted or non-security with reasons. Keep unresolved disagreements unclear. Rank supported impact separately from confidence. Merge duplicates while retaining affected components and check IDs.
 - **Decision.** Lead with release blockers, then remaining risks by severity, owner questions and a short disposition log for dismissed concerns. For repeat reviews identify new, persistent, resolved and unverified items by stable ID. Require current evidence for resolution. Recommend holding release for confirmed critical failures or missing evidence on release-critical controls. For limited reviews restrict recommendations to the reviewed scope.
 
-When saving reports, include a private report.json alongside the human report with revision, scope, exclusions, assumptions, checks, findings and owner questions. Each finding needs a stable ID, check IDs, component, disposition, severity, impact, sanitized evidence references, conditions, reviewer type, remediation and retest status. Parse the saved JSON, verify unique check IDs 1 through 27, valid statuses, consistent totals and finding references, and reconcile both reports before delivery. Apply the same redaction rules to both.
+When saving reports, include a private report.json alongside the human report with revision, scope, exclusions, assumptions, checks, findings and owner questions. Each finding needs a stable ID, check IDs, component, disposition, severity, impact, sanitized evidence references, conditions, reviewer type, remediation and retest status. Parse the saved JSON, verify unique check IDs 1 through 40, valid statuses, consistent totals and finding references, and reconcile both reports before delivery. Apply the same redaction rules to both.
 
 ## Checklist
 
@@ -56,6 +56,20 @@ Keep the numbers stable so reports can be compared across releases.
 26. **Combined review**. Trace the identity, data, update and deployment paths end to end. Recheck access boundaries, nested services, cost constraints and safe rollback. Call out assumptions.
 27. **Regression and report**. Repeat the relevant checks after changes. Verify normal use, expected denials and recovery using isolated test data. Document what ran on the actual release and what remains local.
 
+28. **Origin protection**. For a proxied origin inspect DNS and mail exposure, direct access policy and authenticated ingress. Verify tunnel or firewall rules and certificate enforcement from approved configuration. Distinguish provider-wide trust from zone identity.
+29. **Backup security**. Verify encryption, separate access, retention and deletion protection. Check recovery key availability without exposing keys.
+30. **Disaster recovery**. Require evidence of an isolated restore, integrity checks and measured recovery time and data loss against agreed objectives. Never restore over live data.
+31. **SMS abuse**. Check destination and account quotas, resend delays, spend caps and alerts with a mock provider.
+32. **Cost controls**. Review quotas, retry budgets, concurrency, billing alerts and safe degradation. Distinguish alerts from enforced limits.
+33. **AI skills**. Check provenance, pinned revisions, instructions, scripts and external transfers before trust. Review as text without executing imported material.
+34. **MCP security**. Inventory exposed tools and permissions. Check scoped credentials, file boundaries, outbound destinations and consent for consequential actions.
+35. **Agent isolation**. Verify workspace boundaries, network restrictions, secret isolation and separation between sessions using synthetic fixtures.
+36. **Supply chain**. Inspect provenance, integrity pins, lifecycle scripts, downloaded binaries and CI permissions alongside dependency advisories.
+37. **Payment consistency**. Reconcile orders and charges across retries, timeouts, refunds and duplicate events with synthetic provider records.
+38. **Bulk exports**. Check tenant and field restrictions, export permissions, download expiry and audit evidence for background jobs and links.
+39. **Monitoring**. Check alert routing, ownership, redaction and detection of silent failures using isolated events or prior evidence.
+40. **Deployment verification**. Match the deployed revision to the reviewed build. Confirm effective protection and rollback readiness from authorized evidence. Mark missing production evidence explicitly.
+
 ## Required subchecks
 
 Cover these within the numbered rows on every review. Record separate outcomes for mixed results and explain exclusions. A row cannot be Verified with missing applicable evidence.
@@ -73,6 +87,6 @@ Before reporting, revisit each concern against the actual control and any compen
 
 ## Handoff
 
-Give a concise release recommendation and a numbered table covering all 27 items. For each, include the affected surface, status, evidence and any required action. Use **Verified**, **Partial**, **Blocked**, or **N/A** with a reason. Mark fixes as verified only after testing. Distinguish source checks, local builds, installed versions and deployed versions. Include a count that totals 27. Never represent a passing checklist as a guarantee of security.
+Give a concise release recommendation and a numbered table covering all 40 items. For each, include the affected surface, status, evidence and any required action. Use **Verified**, **Partial**, **Blocked**, or **N/A** with a reason. Mark fixes as verified only after testing. Distinguish source checks, local builds, installed versions and deployed versions. Include a count that totals 40. Never represent a passing checklist as a guarantee of security.
 
 When file output is in scope, save the table as a private report and link it. For read-only requests, return the findings in chat. Treat unverified claims as pending evidence. Give clear next steps for gaps that need an owner. Refer to the [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) and the actual platform's documentation when evidence needs an external standard.

@@ -1,10 +1,8 @@
-![GoetiaSecurity — 27 security checks for every release](banner.png)
-
 # GoetiaSec
 
 Review a website, API, desktop app or installer before shipping. Get a numbered report with evidence, unresolved risks and the next action for each check.
 
-[Read the 27 checks](SKILL.md) · [Claude Code](#claude-code) · [Codex and other agents](#codex-and-other-agents) · [Chat models](#chat-models)
+[Read the 40 checks](SKILL.md) · [Claude Code](#claude-code) · [Codex and other agents](#codex-and-other-agents) · [Chat models](#chat-models)
 
 ## Claude Code
 
@@ -17,7 +15,7 @@ git clone https://github.com/GoetiaWW/goetiasec.git "$HOME/.claude/skills/goetia
 Open Claude Code in your project and run the [personal skill](https://code.claude.com/docs/en/skills).
 
 ```text
-/goetiasec Review this project in read-only mode. Report all 27 checks with evidence.
+/goetiasec Review this project in read-only mode. Report all 40 checks with evidence.
 ```
 
 ## Codex and other agents
@@ -32,7 +30,7 @@ git clone https://github.com/GoetiaWW/goetiasec.git "$HOME/.agents/skills/goetia
 | --- | --- |
 | [OpenAI Codex](https://developers.openai.com/codex/skills/) | `$goetiasec Review this project in read-only mode.` |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `Use the goetiasec skill for a read-only release review.` |
-| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `Use the goetiasec skill to review all 27 checks without editing files.` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `Use the goetiasec skill to review all 40 checks without editing files.` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `Load the goetiasec skill and give me a read-only security report.` |
 
 If you already see GoetiaSec in your tool’s skill list, skip installation. For a shared project, copy [SKILL.md](SKILL.md) into `.agents/skills/goetiasec/` inside the project, or `.claude/skills/goetiasec/` for Claude Code. Review the file before committing it.
@@ -43,11 +41,11 @@ For ChatGPT, Claude, Gemini or a local model without a skill loader, attach [SKI
 
 ```text
 Use the attached GoetiaSec checklist for a read-only review.
-Cover all 27 controls in order. For each, give the status, evidence
+Cover all 40 controls in order. For each, give the status, evidence
 and next action. Use Verified, Partial, Blocked or N/A.
 Mark missing evidence explicitly. Never claim you ran a test
 or inspected a deployment unless you actually did.
-Finish with the most important release risks and a count totaling 27.
+Finish with the most important release risks and a count totaling 40.
 ```
 
 A chat model can review what you provide. Checking a running build requires access to the relevant tools and test environment.
