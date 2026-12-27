@@ -1,30 +1,59 @@
-# GoetiaSec
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference) and (max-width: 620px), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 940px)" srcset="https://raw.githubusercontent.com/GoetiaWW/goetiasec/main/assets/knot-mobile.webp">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/GoetiaWW/goetiasec/main/assets/knot.webp">
+    <source media="(max-width: 620px), (min-width: 768px) and (max-width: 940px)" srcset="https://raw.githubusercontent.com/GoetiaWW/goetiasec/main/assets/knot-mobile-still.webp">
+    <img width="100%" src="./assets/knot-still.webp" alt="GoetiaSec by Dev.Goetia">
+  </picture>
+</p>
 
-Review a website, API, desktop app or installer before shipping. Get a numbered report with evidence, unresolved risks and the next action for each check.
+<p align="center">
+  <strong>40 security checks for one release decision.</strong><br>
+  Review a website, API, desktop app or installer. See the evidence behind each finding.
+</p>
 
-[Read the 40 checks](SKILL.md) · [Claude Code](#claude-code) · [Codex and other agents](#codex-and-other-agents) · [Chat models](#chat-models)
+<p align="center">
+  <a href="#install"><img width="124" src="./assets/install.png" alt="Install GoetiaSec"></a>
+  <a href="./SKILL.md"><img width="124" src="./assets/read.png" alt="Read skill instructions"></a>
+</p>
 
-## Claude Code
+## Two users, two private files
 
-Run this once in PowerShell, macOS Terminal or a Linux shell with Git installed.
+A release includes two accounts and private downloads. Use synthetic records to check that each account sees only its own files. Report any missing evidence separately.
+
+GoetiaSec marks each control **Verified**, **Partial**, **Blocked** or **N/A** and records the evidence and next action.
+
+[Browse the 40 checks](SKILL.md#checklist) · [Use with a chat model](#chat-models) · [Update](#update)
+
+## Install
+
+Run the Git command for your assistant once. Open a fresh session in your project and try the prompt. If the skill is already installed, skip the clone.
+
+### Codex
+
+```sh
+git clone https://github.com/GoetiaWW/goetiasec.git "$HOME/.agents/skills/goetiasec"
+```
+
+```text
+$goetiasec Review this release in read-only mode. Cover all 40 controls.
+Separate local evidence from deployed evidence and flag blockers.
+```
+
+### Claude Code
 
 ```sh
 git clone https://github.com/GoetiaWW/goetiasec.git "$HOME/.claude/skills/goetiasec"
 ```
 
-Open Claude Code in your project and run the [personal skill](https://code.claude.com/docs/en/skills).
-
 ```text
-/goetiasec Review this project in read-only mode. Report all 40 checks with evidence.
+/goetiasec Review this release in read-only mode. Cover all 40 controls.
+Separate local evidence from deployed evidence and flag blockers.
 ```
 
-## Codex and other agents
+### Codex and other agents
 
-One install covers the tools below that read the shared personal skills directory. Run this command once, then start a fresh session in your project.
-
-```sh
-git clone https://github.com/GoetiaWW/goetiasec.git "$HOME/.agents/skills/goetiasec"
-```
+The Codex command above uses the shared personal skills directory. These examples are for tools that read it.
 
 | Tool | What to type |
 | --- | --- |
@@ -67,3 +96,13 @@ git -C "$HOME/.agents/skills/goetiasec" pull --ff-only
 ## Scope
 
 Use GoetiaSec on projects you own or have permission to review. Keep reports private. A review alone grants no permission to publish, send mail, rotate keys or change production settings. A passing report cannot guarantee security.
+
+<p align="center"><img src="./assets/thread.png" width="460" alt=""></p>
+
+<p align="center">
+  <a href="https://github.com/GoetiaWW/goetiamode">GoetiaMode</a> &nbsp; &nbsp;
+  <a href="https://github.com/GoetiaWW/goetiaui">GoetiaUI</a> &nbsp; &nbsp;
+  <strong>GoetiaSec</strong> &nbsp; &nbsp;
+  <a href="https://github.com/GoetiaWW/goetiaspeed">GoetiaSpeed</a> &nbsp; &nbsp;
+  <a href="https://github.com/GoetiaWW/goetia-preflight">Goetia&nbsp;Preflight</a>
+</p>
