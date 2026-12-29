@@ -25,6 +25,16 @@ GoetiaSec marks each control **Verified**, **Partial**, **Blocked** or **N/A** a
 
 [Browse the 40 checks](SKILL.md#checklist) · [Use with a chat model](#chat-models) · [Update](#update)
 
+## What counts as evidence
+
+| Check | Evidence required |
+| --- | --- |
+| 27 · Findings and fixes | The revision, file and line range for each code finding and fix. Runtime evidence includes a dated, redacted test or artifact reference. |
+| 37 · Payments | Two simultaneous submissions, a timeout, a retry and repeated webhooks still produce one order, one charge and one fulfillment in a simulated checkout. A separate purchase also works. |
+| 40 · Rollback | A timed rehearsal in isolation shows the previous build can serve a critical user journey and preserve data written by the new build. |
+
+Missing proof keeps an applicable check **Partial** or **Blocked**. See [Stripe on retries](https://docs.stripe.com/api/idempotent_requests), [duplicate webhooks](https://docs.stripe.com/webhooks#handle-duplicate-events) and [AWS on rollback safety](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/).
+
 ## Install
 
 Run the Git command for your assistant once. Open a fresh session in your project and try the prompt. If the skill is already installed, skip the clone.

@@ -54,7 +54,7 @@ Keep the numbers stable so reports can be compared across releases.
 24. **Git history**. Run a redacted secret check of the in-scope repositories and available refs. Record coverage, including missing history, without printing matches. Include the current tree separately.
 25. **Leaked credentials**. Treat exposed credentials as compromised. Identify the issuer, coordinate authorized replacement, check dependent services, and verify retirement of the old credential. Removing text alone does not revoke it. Never try a leaked key.
 26. **Combined review**. Trace the identity, data, update and deployment paths end to end. Recheck access boundaries, nested services, cost constraints and safe rollback. Call out assumptions.
-27. **Regression and report**. Repeat the relevant checks after changes. Verify normal use, expected denials and recovery using isolated test data. Document what ran on the actual release and what remains local.
+27. **Regression and report**. Repeat affected checks after changes. Verify normal use, expected denials and recovery with isolated data. Tie each finding and fix to its evidence. Distinguish local tests from checks on the actual release.
 
 28. **Origin protection**. For a proxied origin inspect DNS and mail exposure, direct access policy and authenticated ingress. Verify tunnel or firewall rules and certificate enforcement from approved configuration. Distinguish provider-wide trust from zone identity.
 29. **Backup security**. Verify encryption, separate access, retention and deletion protection. Check recovery key availability without exposing keys.
@@ -65,10 +65,10 @@ Keep the numbers stable so reports can be compared across releases.
 34. **MCP security**. Inventory exposed tools and permissions. Check scoped credentials, file boundaries, outbound destinations and consent for consequential actions.
 35. **Agent isolation**. Verify workspace boundaries, network restrictions, secret isolation and separation between sessions using synthetic fixtures.
 36. **Supply chain**. Inspect provenance, integrity pins, lifecycle scripts, downloaded binaries and CI permissions alongside dependency advisories.
-37. **Payment consistency**. Reconcile orders and charges across retries, timeouts, refunds and duplicate events with synthetic provider records.
+37. **Payment consistency**. Verify payment idempotency under concurrent submissions. Reconcile orders, charges, fulfillment and refunds with synthetic provider records.
 38. **Bulk exports**. Check tenant and field restrictions, export permissions, download expiry and audit evidence for background jobs and links.
 39. **Monitoring**. Check alert routing, ownership, redaction and detection of silent failures using isolated events or prior evidence.
-40. **Deployment verification**. Match the deployed revision to the reviewed build. Confirm effective protection and rollback readiness from authorized evidence. Mark missing production evidence explicitly.
+40. **Deployment verification**. Match the deployed revision to the reviewed build. Verify effective protection and require evidence of a successful rollback rehearsal. Mark missing production evidence explicitly.
 
 ## Required subchecks
 
@@ -82,6 +82,9 @@ Cover these within the numbered rows on every review. Record separate outcomes f
 - 18 and 20. Check file upload validation against actual content and limits. Keep uploads outside executable locations. For remote code execution prevention, verify untrusted data stays out of shell commands, dynamic evaluation and unsafe deserialization.
 - 19. Include webhooks even without payments. Verify provider authentication before side effects, freshness where supported and duplicate handling with synthetic events.
 - 26. For prompt injection and excessive AI permissions, treat retrieved content and model output as untrusted. Enforce user-scoped tool permissions outside the model and require approval for consequential actions. Check with mock tools.
+- 27. In chat and saved reports, cite the relevant revision and exact repository-relative file and line range for each code finding and fix. For runtime or configuration evidence, cite a redacted test or artifact ID, environment and date. If evidence is unavailable, record the gap and keep the affected check Partial or Blocked. Never invent a location or test result.
+- 37. With a mock provider, submit the same purchase twice simultaneously. Simulate a timeout after acceptance, retry and deliver the success webhook twice. Check atomic server-side deduplication and a stable provider idempotency key or equivalent. For a successful single-charge purchase, prove exactly one order, one charge and one fulfillment. Confirm a separate purchase still succeeds. Never use live payments.
+- 40. Require a dated, isolated rehearsal from the reviewed build back to a known-good build. Record both build IDs, steps and elapsed recovery time. Verify schema and configuration compatibility, health, a critical user journey and the integrity of synthetic records written by the newer build. A plan alone is insufficient. Never roll back production as part of a review.
 
 Before reporting, revisit each concern against the actual control and any compensating safeguards. Record supporting evidence, contrary evidence and remaining uncertainty. Label a self-review accurately. Claim independent verification only when a separate reviewer performed it.
 
